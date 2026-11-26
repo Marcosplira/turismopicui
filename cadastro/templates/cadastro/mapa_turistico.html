@@ -69,7 +69,7 @@
                         🌾 Comunidade Rural (<span id="count-rural">0</span>)
                     </button>
                     <button id="btn-filtro-geo" onclick="filterByZona('geo')" class="filter-zona-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200">
-                        🌋 Geossítios & Ecoturismo (<span id="count-geo">3</span>)
+                        🌋 Geossítios & Ecoturismo (<span id="count-geo">3</span> com coordenadas)
                     </button>
                     <button id="btn-reset-map" type="button" onclick="filterByZona('all')" class="hidden px-4 py-2 rounded-xl text-xs font-bold text-green-800 bg-green-50 hover:bg-green-100 border border-green-200 transition">
                         Mostrar todos os pontos
@@ -161,6 +161,19 @@
                             <button data-map-point="Mirante do Cardeiro" onclick="focarNoPontoPorNome('Mirante do Cardeiro')" class="text-[10px] font-bold text-green-700 hover:underline">Ver ponto →</button>
                         </div>
                     </div>
+                    <div class="mt-4 grid sm:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-white/95 p-4 rounded-2xl border border-slate-200">
+                            <span class="font-bold text-slate-800 text-sm">🏞️ Sítio Arqueológico Cachoeira das Cabras</span>
+                            <p class="text-slate-600 mt-2">Atrativo citado no material informativo de geoturismo. A localização exata ainda precisa ser confirmada para adicionar um pino confiável ao mapa.</p>
+                            <span class="inline-block mt-3 text-amber-800 font-semibold">Localização a confirmar</span>
+                        </div>
+                        <div class="bg-white/95 p-4 rounded-2xl border border-slate-200">
+                            <span class="font-bold text-slate-800 text-sm">💧 Reserva Ecológica Olho d'Água das Onças</span>
+                            <p class="text-slate-600 mt-2">Atrativo citado no material informativo de geoturismo. A localização exata ainda precisa ser confirmada para adicionar um pino confiável ao mapa.</p>
+                            <span class="inline-block mt-3 text-amber-800 font-semibold">Localização a confirmar</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3">O mapa mostra pinos para os três pontos que já têm coordenadas cadastradas. Confirme a precisão dessas posições com a equipe local antes de orientar visitantes. Os atrativos acima serão posicionados após confirmação das coordenadas.</p>
                 </div>
             </div>
 
@@ -234,6 +247,22 @@
                 lng: dmsToDecimal(36, 30, 30, 'O'),
                 descricao: 'Ponto culminante da microrregião na Província Borborema',
                 icone: '🌄',
+                tipo: 'geo'
+            },
+            {
+                nome: 'Sítio Arqueológico Cachoeira das Cabras',
+                lat: null,
+                lng: null,
+                descricao: 'Atrativo citado no material informativo de geoturismo. Localização exata a confirmar com a equipe local.',
+                icone: '🏞️',
+                tipo: 'geo'
+            },
+            {
+                nome: "Reserva Ecológica Olho d'Água das Onças",
+                lat: null,
+                lng: null,
+                descricao: 'Atrativo citado no material informativo de geoturismo. Localização exata a confirmar com a equipe local.',
+                icone: '💧',
                 tipo: 'geo'
             }
         ];
@@ -329,6 +358,10 @@
 
             // Adicionar geossítios
             geossitios.forEach(geo => {
+                if (!Number.isFinite(geo.lat) || !Number.isFinite(geo.lng)) {
+                    return;
+                }
+
                 const marker = L.circleMarker([geo.lat, geo.lng], {
                     radius: 11,
                     color: '#ffffff',
@@ -477,16 +510,20 @@
 
                     const location = document.createElement('span');
                     location.className = 'text-slate-400';
-                    location.textContent = `📍 ${item.bairro || 'Picuí-PB'}`;
+                    location.textContent = isGeo && !Number.isFinite(item.lat)
+                        ? '📍 Localização a confirmar'
+                        : `📍 ${item.bairro || 'Picuí-PB'}`;
+                    footer.appendChild(location);
 
-                    const focusButton = document.createElement('button');
-                    focusButton.type = 'button';
-                    focusButton.dataset.mapPoint = item.nome;
-                    focusButton.className = 'font-bold text-green-700 hover:underline whitespace-nowrap';
-                    focusButton.textContent = 'Ver no mapa →';
-                    focusButton.addEventListener('click', () => focarNoPontoPorNome(item.nome));
-
-                    footer.append(location, focusButton);
+                    if (!isGeo || (Number.isFinite(item.lat) && Number.isFinite(item.lng))) {
+                        const focusButton = document.createElement('button');
+                        focusButton.type = 'button';
+                        focusButton.dataset.mapPoint = item.nome;
+                        focusButton.className = 'font-bold text-green-700 hover:underline whitespace-nowrap';
+                        focusButton.textContent = 'Ver no mapa →';
+                        focusButton.addEventListener('click', () => focarNoPontoPorNome(item.nome));
+                        footer.appendChild(focusButton);
+                    }
                     card.append(heading, title, description, footer);
                     return card;
                 });
@@ -496,7 +533,7 @@
             // Focar no ponto pelo nome
             window.focarNoPontoPorNome = function(nome) {
                 const item = [...empreendimentos, ...geossitios].find(e => e.nome === nome);
-                if (item) {
+                if (item && Number.isFinite(item.lat) && Number.isFinite(item.lng)) {
                     if (pontoEmFoco === nome) {
                         window.filterByZona('all');
                         return;
@@ -522,7 +559,7 @@
             document.getElementById('count-all').textContent = empreendimentos.length + geossitios.length;
             document.getElementById('count-urbana').textContent = empreendimentos.filter(e => e.zona_raw !== 'rural' && e.zona !== 'Comunidade Rural').length;
             document.getElementById('count-rural').textContent = empreendimentos.filter(e => e.zona_raw === 'rural' || e.zona === 'Comunidade Rural').length;
-            document.getElementById('count-geo').textContent = geossitios.length;
+            document.getElementById('count-geo').textContent = markers.filter(marker => marker.tipo === 'geo').length;
 
             // Renderizar cards iniciais
             renderCards('all');

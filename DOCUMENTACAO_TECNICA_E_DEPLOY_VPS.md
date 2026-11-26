@@ -284,6 +284,8 @@ Antes de cada atualização:
 5. Aplique migrações e gere estáticos.
 6. Rode os checks, reinicie e faça smoke test.
 
+> Esta versão inclui a migração `0013_alter_empreendimento_possui_cadastur`, que permite registrar CADASTUR como não informado/não aplicável sem converter essa resposta em “Não”. Aplique migrações somente depois de fazer backup do banco do ambiente de destino. Commit ou `git pull` não aplicam migrações nem publicam a aplicação automaticamente.
+
 Exemplo de atualização simples (redefina `turismo_manage` com o trecho da seção 8 sempre que abrir uma nova sessão SSH):
 
 ```bash

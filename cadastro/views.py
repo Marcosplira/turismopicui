@@ -880,7 +880,13 @@ def exportar_csv(request):
             emp.email or "",
             emp.instagram or "",
             emp.facebook or "",
-            "Sim" if emp.possui_cadastur else "Não",
+            (
+                "Sim"
+                if emp.possui_cadastur is True
+                else "Não"
+                if emp.possui_cadastur is False
+                else "Não sei / Não se aplica"
+            ),
             emp.numero_cadastur or "",
             categorias,
             desc,

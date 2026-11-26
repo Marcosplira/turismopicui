@@ -57,7 +57,7 @@ class Empreendimento(models.Model):
         related_name="empreendimentos",
     )
 
-    possui_cadastur = models.BooleanField(default=False)
+    possui_cadastur = models.BooleanField(default=False, null=True, blank=True)
     numero_cadastur = models.CharField(max_length=50, blank=True)
     possui_sicab = models.BooleanField(default=False)
     possui_caf = models.BooleanField(default=False)

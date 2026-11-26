@@ -164,7 +164,7 @@ class CadastroPublicoTests(TestCase):
         self.assertContains(resposta, "server.arcgisonline.com")
         self.assertContains(resposta, "OpenStreetMap contributors")
         self.assertNotContains(resposta, "maps.googleapis.com")
-        self.assertContains(resposta, "Mirante dos Brandões")
+        self.assertContains(resposta, "Mirante do Cardeiro")
         self.assertContains(resposta, 'id="btn-reset-map"')
         self.assertContains(resposta, "Mostrar todos os pontos")
         self.assertContains(resposta, 'data-map-point="Serra do Pedro"')
@@ -178,6 +178,71 @@ class CadastroPublicoTests(TestCase):
         self.assertEqual(resposta.status_code, 200)
         self.assertNotContains(resposta, "{{ form.")
         self.assertContains(resposta, 'name="fotos" id="fotos" multiple')
+        self.assertContains(resposta, "Não sei / Não se aplica")
+        self.assertContains(resposta, "Se aplicável à sua atividade")
+
+    def test_cadastur_aceita_sim_nao_e_nao_sei_sem_confundir_respostas(self):
+        respostas = [
+            ("Atividade cadastrada", "True", True),
+            ("Atividade sem cadastro", "False", False),
+            ("Atividade sem classificação", "", None),
+        ]
+
+        for nome, resposta_cadastur, esperado in respostas:
+            with self.subTest(resposta=resposta_cadastur):
+                resposta = self.client.post(
+                    reverse("cadastrar_empreendimento"),
+                    {
+                        "nome": nome,
+                        "responsavel": "Pessoa Responsável",
+                        "cpf_responsavel": "000.000.000-00",
+                        "zona": "urbana",
+                        "endereco": "Rua Principal",
+                        "bairro_comunidade": "Centro",
+                        "telefone": "83999999999",
+                        "descricao": "Cadastro para testar a resposta do Cadastur.",
+                        "consentimento": "on",
+                        "possui_cadastur": resposta_cadastur,
+                    },
+                )
+
+                self.assertRedirects(resposta, reverse("cadastro_sucesso"))
+                empreendimento = Empreendimento.objects.get(nome=nome)
+                self.assertIs(empreendimento.possui_cadastur, esperado)
+
+    def test_exportacao_csv_preserva_cadastur_nao_informado(self):
+        gerente = User.objects.create_user("gerente-csv", "gerente@example.com", "123456")
+        gerente.is_staff = True
+        gerente.save()
+        self.client.force_login(gerente)
+
+        Empreendimento.objects.create(
+            nome="Cadastro sem enquadramento informado",
+            responsavel="Pessoa Responsável",
+            cpf_responsavel="000.000.000-00",
+            zona="urbana",
+            endereco="Rua Principal",
+            bairro_comunidade="Centro",
+            telefone="83999999999",
+            descricao="Cadastro para testar o CSV.",
+            possui_cadastur=None,
+        )
+
+        resposta = self.client.get(reverse("exportar_csv"))
+        csv_exportado = resposta.content.decode("utf-8-sig")
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn("Não sei / Não se aplica", csv_exportado)
+
+    def test_mapa_lista_atrativos_sem_coordenadas_sem_mostrar_pino(self):
+        resposta = self.client.get(reverse("mapa_turistico"))
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertContains(resposta, "Sítio Arqueológico Cachoeira das Cabras")
+        self.assertContains(resposta, "Reserva Ecológica Olho d'Água das Onças")
+        self.assertContains(resposta, "Localização a confirmar")
+        self.assertContains(resposta, "Number.isFinite(geo.lat)")
+        self.assertContains(resposta, 'id="count-geo">3</span> com coordenadas')
 
     def test_cadastro_salva_multiplas_fotos(self):
         arquivos = []

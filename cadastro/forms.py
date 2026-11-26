@@ -6,6 +6,12 @@ SIM_NAO_CHOICES = [
     (False, "Não"),
 ]
 
+CADASTUR_CHOICES = [
+    (True, "Sim"),
+    (False, "Não"),
+    (None, "Não sei / Não se aplica"),
+]
+
 class EmpreendimentoForm(forms.ModelForm):
 
     # ==========================================
@@ -21,11 +27,17 @@ class EmpreendimentoForm(forms.ModelForm):
     # Convertidos para TypedChoiceField para aceitarem False corretamente
     # ==========================================
     possui_cadastur = forms.TypedChoiceField(
-        coerce=lambda x: str(x).lower() in ['true', '1'],
-        choices=SIM_NAO_CHOICES,
+        coerce=lambda x: (
+            True
+            if str(x).lower() in ["true", "1"]
+            else False
+            if str(x).lower() in ["false", "0"]
+            else None
+        ),
+        choices=CADASTUR_CHOICES,
         widget=forms.RadioSelect,
         required=False,
-        label="Possui CADASTUR?",
+        label="Se aplicável à sua atividade, possui CADASTUR?",
     )
     possui_sicab = forms.TypedChoiceField(
         coerce=lambda x: str(x).lower() in ['true', '1'],

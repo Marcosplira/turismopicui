@@ -259,7 +259,14 @@
                 <section class="form-section mb-8">
                     <h3 class="text-lg font-bold text-green-700 border-b pb-2 mb-5">8. CADASTUR</h3>
                     <div class="mb-5">
-                        <p class="field-label">Possui CADASTUR?</p>{{ form.possui_cadastur }}{{ form.possui_cadastur.errors }}
+                        <p class="field-label">{{ form.possui_cadastur.label }}</p>
+                        {{ form.possui_cadastur }}{{ form.possui_cadastur.errors }}
+                        <p class="text-sm text-gray-600 mt-2">
+                            O CADASTUR é obrigatório para algumas atividades e facultativo para outras.
+                            Se não souber se sua atividade se enquadra ou se não se aplica, escolha
+                            “Não sei / Não se aplica”. A equipe de Turismo pode orientar; não é necessário
+                            procurar o CADASTUR para concluir este formulário.
+                        </p>
                     </div>
                     <div class="mb-5"><label class="field-label">Número do CADASTUR</label>{{ form.numero_cadastur }}{{ form.numero_cadastur.errors }}</div>
                 </section>

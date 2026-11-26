@@ -28,6 +28,11 @@ O gerente precisa acompanhar o processo de forma simples e objetiva. O sistema f
 
 ## 3. Como o software funciona
 
+### CADASTUR e geoturismo
+
+- O formulário aceita as respostas **Sim**, **Não** e **Não sei / Não se aplica** para CADASTUR. O sistema não determina automaticamente quais atividades precisam de cadastro; dúvidas de enquadramento devem ser confirmadas com a equipe de Turismo.
+- O mapa mostra os três geossítios que já têm coordenadas cadastradas. **Cachoeira das Cabras** e **Reserva Ecológica Olho d'Água das Onças** aparecem como atrativos com localização a confirmar, sem pino. A equipe local deve conferir as coordenadas existentes e informar as que faltam antes de orientar visitantes.
+
 ### Fluxo do empreendedor
 
 1. O empreendedor acessa a página de cadastro.
@@ -105,6 +110,8 @@ Com isso, a prefeitura consegue administrar melhor a divulgação turística do 
 - Dashboard do gerente: https://turismopicui.pythonanywhere.com/dashboard-gerente/
 
 > A configuração `render.yaml` é uma alternativa de hospedagem separada; ela não representa automaticamente o site PythonAnywhere nem uma VPS. Uma publicação em VPS também exige configuração de domínio/DNS e não altera esses endereços por si só. Consulte a documentação técnica antes de trocar a hospedagem.
+
+> **Estado desta entrega:** as alterações locais de CADASTUR e geoturismo ainda não foram publicadas no site acima. A migração `0013_alter_empreendimento_possui_cadastur` precisa ser aplicada no banco do ambiente de destino durante a publicação, após backup. O commit, por si só, não faz deploy.
 
 ## 8. Usuário administrativo
 

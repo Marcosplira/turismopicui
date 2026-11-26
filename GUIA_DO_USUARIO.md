@@ -39,6 +39,8 @@ O Guia público apresenta somente empreendimentos aprovados pela equipe. Um cada
 
 O mapa usa tiles ArcGIS/Esri e não precisa de uma chave do Google. O mapa base depende de um serviço externo e pode não carregar em redes que bloqueiem esse serviço. As coordenadas de pontos não confirmadas devem ser verificadas pela equipe antes de orientar uma visita.
 
+O mapa inclui atrativos citados no material de geoturismo. **Cachoeira das Cabras** e **Reserva Ecológica Olho d'Água das Onças** aparecem como localização a confirmar, sem pino, até a equipe informar as coordenadas corretas. As coordenadas que já aparecem no mapa também devem ser confirmadas antes de orientar visitantes.
+
 ## 3. Para empreendedores: cadastrar um estabelecimento
 
 1. Abra **Cadastro de empreendimento**.
@@ -48,7 +50,8 @@ O mapa usa tiles ArcGIS/Esri e não precisa de uma chave do Google. O mapa base 
 5. Escolha as categorias corretas e complete a descrição e demais informações relevantes.
 6. Informe somente dados verdadeiros e atualizados. Marque as autorizações e leia o aviso de privacidade antes de concordar.
 7. Anexe fotos permitidas pelo formulário. O sistema limita cada foto a 5 MB e aceita JPG/JPEG, PNG ou WEBP.
-8. Envie o formulário e aguarde a confirmação.
+8. No campo CADASTUR, informe se possui registro quando souber. A obrigatoriedade depende da atividade: se tiver dúvida ou não se aplicar, escolha **Não sei / Não se aplica**. A equipe de Turismo poderá orientar; não é necessário buscar um registro antes de enviar o formulário.
+9. Envie o formulário e aguarde a confirmação.
 
 Ao enviar, o registro fica **pendente de análise**. O envio não significa aprovação nem publicação automática. Se houver erro, revise os campos destacados e envie novamente.
 
