@@ -1,4 +1,5 @@
 import os
+import json
 import smtplib
 from unittest.mock import patch
 
@@ -14,6 +15,10 @@ from tempfile import TemporaryDirectory
 from PIL import Image
 
 from .admin import EmpreendimentoAdmin
+from .gemini import (
+    GeminiAPIError,
+    generate_gemini_answer,
+)
 from .models import Empreendimento, Categoria, FotoEmpreendimento
 
 User = get_user_model()
@@ -598,12 +603,112 @@ class CadastroPublicoTests(TestCase):
         empreendimento.refresh_from_db()
         self.assertEqual(empreendimento.status, "reprovado")
 
+    @override_settings(GEMINI_API_KEY="")
     def test_chatbot_exibe_ajuda_para_usuario(self):
         resposta = self.client.get(reverse("chatbot_assistente"))
 
         self.assertEqual(resposta.status_code, 200)
         self.assertContains(resposta, "Assistente de Turismo")
         self.assertContains(resposta, "Como cadastrar")
+        self.assertContains(resposta, "Modo de respostas básicas ativo")
+
+    @override_settings(GEMINI_API_KEY="")
+    def test_chatbot_mantem_respostas_basicas_sem_chave_gemini(self):
+        resposta = self.client.post(
+            reverse("chatbot_assistente"),
+            {"mensagem": "Como cadastrar meu empreendimento?"},
+        )
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertFalse(resposta.json()["ia_ativa"])
+        self.assertIn("Fazer cadastro", resposta.json()["resposta"])
+
+    def test_chatbot_usa_gemini_quando_chave_esta_configurada(self):
+        with override_settings(GEMINI_API_KEY="chave-de-teste"):
+            with patch(
+                "cadastro.views.generate_gemini_answer",
+                return_value="Resposta gerada pelo Gemini.",
+            ) as generate_answer:
+                resposta = self.client.post(
+                    reverse("chatbot_assistente"),
+                    {"mensagem": "Quais atrativos turísticos existem?"},
+                )
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertEqual(
+            resposta.json(),
+            {"resposta": "Resposta gerada pelo Gemini.", "ia_ativa": True},
+        )
+        generate_answer.assert_called_once_with("Quais atrativos turísticos existem?")
+
+    def test_chatbot_informa_falha_do_gemini_sem_resposta_falsa(self):
+        with override_settings(GEMINI_API_KEY="chave-de-teste"):
+            with patch(
+                "cadastro.views.generate_gemini_answer",
+                side_effect=GeminiAPIError("Falha simulada."),
+            ):
+                with self.assertLogs("cadastro.views", level="ERROR"):
+                    resposta = self.client.post(
+                        reverse("chatbot_assistente"),
+                        {"mensagem": "Quais atrativos turísticos existem?"},
+                    )
+
+        self.assertEqual(resposta.status_code, 503)
+        self.assertIn("temporariamente indisponível", resposta.json()["erro"])
+
+    def test_chatbot_rejeita_mensagem_acima_do_limite(self):
+        resposta = self.client.post(
+            reverse("chatbot_assistente"),
+            {"mensagem": "x" * 1201},
+        )
+
+        self.assertEqual(resposta.status_code, 400)
+        self.assertIn("1200 caracteres", resposta.json()["erro"])
+
+    def test_chatbot_nao_envia_cpf_ao_gemini(self):
+        with override_settings(GEMINI_API_KEY="chave-de-teste"):
+            with patch("cadastro.gemini.urlopen") as mock_urlopen:
+                resposta = self.client.post(
+                    reverse("chatbot_assistente"),
+                    {"mensagem": "Meu CPF é 123.456.789-09"},
+                )
+
+        self.assertEqual(resposta.status_code, 400)
+        mock_urlopen.assert_not_called()
+        self.assertIn("Remova CPF", resposta.json()["erro"])
+
+    @override_settings(
+        GEMINI_API_KEY="chave-de-teste",
+        GEMINI_MODEL="gemini-teste",
+    )
+    @patch("cadastro.gemini.urlopen")
+    def test_cliente_gemini_envia_chave_no_header_e_extrai_resposta(
+        self, mock_urlopen
+    ):
+        response = mock_urlopen.return_value.__enter__.return_value
+        response.read.return_value = json.dumps(
+            {
+                "candidates": [
+                    {"content": {"parts": [{"text": "Resposta "}, {"text": "do Gemini."}]}}
+                ]
+            }
+        ).encode("utf-8")
+
+        answer = generate_gemini_answer("Quais atrativos existem?")
+
+        request = mock_urlopen.call_args.args[0]
+        request_payload = json.loads(request.data)
+        self.assertEqual(answer, "Resposta do Gemini.")
+        self.assertEqual(request.get_header("X-goog-api-key"), "chave-de-teste")
+        self.assertNotIn("chave-de-teste", request.full_url)
+        self.assertEqual(
+            request_payload["contents"][0]["parts"][0]["text"],
+            "Quais atrativos existem?",
+        )
+        self.assertEqual(
+            request_payload["generationConfig"],
+            {"maxOutputTokens": 512},
+        )
 
     def test_empreendimento_tem_pagina_detalhada_com_qrcode(self):
         empreendimento = Empreendimento.objects.create(

@@ -162,6 +162,11 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 ANDROID_PACKAGE_NAME = os.environ.get("ANDROID_PACKAGE_NAME", "com.turismopicui.guia")
 ANDROID_SHA256_CERT_FINGERPRINT = os.environ.get("ANDROID_SHA256_CERT_FINGERPRINT", "")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = (
+    os.environ.get("GEMINI_MODEL", "gemini-3.6-flash").strip()
+    or "gemini-3.6-flash"
+)
 
 # ==========================================================
 # ARQUIVOS DE MÍDIA

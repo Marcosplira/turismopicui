@@ -133,6 +133,7 @@ EMAIL_USE_TLS=True
 EMAIL_TIMEOUT=10
 DEFAULT_FROM_EMAIL="Turismo de Picuí <conta-de-envio@seudominio.gov.br>"
 ADMIN_EMAIL=turismo@seudominio.gov.br
+GEMINI_MODEL=gemini-3.6-flash
 ```
 
 Cuidados:
@@ -140,6 +141,8 @@ Cuidados:
 - `ALLOWED_HOSTS` recebe nomes de host, sem `https://` e separados por vírgula.
 - Codifique caracteres especiais da senha do banco para uso em URL (`DATABASE_URL`).
 - O SMTP precisa ser fornecido pelo provedor de e-mail e testado na própria hospedagem. Se falhar, o cadastro ainda pode ser salvo, mas a aplicação pode avisar que a notificação não foi enviada.
+- Para habilitar o chatbot com Google Gemini, defina `GEMINI_API_KEY` como segredo no ambiente do serviço. Nunca grave a chave no Git, em `render.yaml` ou em arquivos públicos. O modo básico existente continua funcionando sem a chave. Configure cotas e monitoramento de uso com o Google antes de expor a IA publicamente.
+- `GEMINI_MODEL` é opcional e, se omitida, usa `gemini-3.6-flash`. As mensagens do chatbot são enviadas ao Google; mostre o aviso de privacidade e não inclua cadastros privados nem dados do painel nas consultas. O backend rejeita padrões comuns de CPF, CNPJ, e-mail e telefone, mas isso não detecta todo dado pessoal.
 - Não defina credenciais `DJANGO_BOOTSTRAP_ADMIN_*` permanentemente no ambiente do serviço.
 - O arquivo deve continuar fora do repositório e protegido com permissão `640`, dono `root` e grupo `turismo`.
 

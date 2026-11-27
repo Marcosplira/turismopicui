@@ -228,6 +228,8 @@ ADMIN_EMAIL=seu-email-administrativo
 
 **Não coloque chaves, senhas ou outras credenciais diretamente no código ou no GitHub.**
 
+O chatbot usa respostas básicas quando `GEMINI_API_KEY` não está configurada. Para ativar o Google Gemini, cadastre essa variável como segredo na hospedagem. O modelo padrão é `gemini-3.6-flash`; `GEMINI_MODEL` pode ser definido para selecionar outro modelo disponível. As perguntas enviadas ao chat são encaminhadas ao Google; não inclua dados pessoais. O backend rejeita perguntas que aparentem conter CPF, CNPJ, e-mail ou telefone. Configure cotas e monitoramento de uso do Gemini antes de habilitar o serviço publicamente.
+
 Neste projeto, as origens HTTPS confiáveis são derivadas de `ALLOWED_HOSTS`; a configuração não lê `CSRF_TRUSTED_ORIGINS` como variável de ambiente.
 
 ---

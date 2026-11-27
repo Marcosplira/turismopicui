@@ -15,15 +15,21 @@ from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import HttpResponse, JsonResponse
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET, require_POST, require_http_methods
 from django.db.models import Count, Q
 from django.core.mail import send_mail
 from django.conf import settings
+from .gemini import (
+    GeminiAPIError,
+    GeminiSensitiveInputError,
+    generate_gemini_answer,
+)
 from .models import Empreendimento, FotoEmpreendimento, Categoria, Depoimento
 from .forms import EmpreendimentoForm
 
 MAX_FOTOS_CADASTRO = 4
 MAX_TAMANHO_FOTO = 5 * 1024 * 1024
+MAX_CHATBOT_MESSAGE_LENGTH = 1200
 FORMATOS_FOTO = {
     ".jpg": "JPEG",
     ".jpeg": "JPEG",
@@ -591,16 +597,19 @@ def _resposta_chatbot(mensagem):
         ]
     ):
         return (
-            "Picuí possui uma geodiversidade raríssima no Brasil! 🌋⛰️ "
+            "Picuí apresenta uma geodiversidade variada. 🌋⛰️ "
             "Pesquisas científicas da UEPB (V SGFNE) destacam que o município conta com os três tipos "
             "de rochas (magmáticas, metamórficas e sedimentares). "
             "Entre os principais geossítios estão:\n\n"
-            "• Serra do Pedro / Cachoeira do Pedro: sítio arqueológico com pinturas rupestres, "
-            "micaxistos da Formação Seridó e mirante panorâmico.\n"
-            "• Saco do Inferninho: impressionante plug vulcânico de 150m de altura composto por fragmentos "
-            "de basalto negro do antigo Magmatismo Macau.\n"
-            "• Mirante da Serra dos Brandões: vista espetacular de 360° da caatinga e relevo do Seridó.\n\n"
-            "Você pode explorar e traçar rotas para esses pontos no nosso Mapa Turístico!"
+            "• Serra do Pedro: o guia informa 679 m de altitude e destaca rochas vulcânicas e terras "
+            "avermelhadas no topo.\n"
+            "• Saco do Inferninho: plug vulcânico semicircular de cerca de 150 m, na região rural de "
+            "Barra do Cipó.\n"
+            "• Mirante do Cardeiro: o guia informa 635 m e vista panorâmica das serras e da cidade.\n"
+            "• Cachoeira do Pedro e Cacimba das Cabras: sítios arqueológicos com localização exata "
+            "a confirmar.\n\n"
+            "Consulte o guia digital para ver fotos e detalhes. Os pontos sem coordenadas confirmadas "
+            "não devem ser usados para traçar rotas."
         )
 
     # ==========================================================
@@ -680,13 +689,43 @@ def _resposta_chatbot(mensagem):
     )
 
 
+@require_http_methods(["GET", "POST"])
 def chatbot_assistente(request):
     if request.method == "POST":
-        mensagem = request.POST.get("mensagem", "")
-        resposta = _resposta_chatbot(mensagem)
-        return JsonResponse({"resposta": resposta})
+        mensagem = request.POST.get("mensagem", "").strip()
+        if len(mensagem) > MAX_CHATBOT_MESSAGE_LENGTH:
+            return JsonResponse(
+                {"erro": "A pergunta deve ter no máximo 1200 caracteres."},
+                status=400,
+            )
 
-    return render(request, "cadastro/chatbot.html")
+        ia_ativa = bool(settings.GEMINI_API_KEY)
+        if ia_ativa and mensagem:
+            try:
+                resposta = generate_gemini_answer(mensagem)
+            except GeminiSensitiveInputError as exc:
+                return JsonResponse({"erro": str(exc)}, status=400)
+            except GeminiAPIError:
+                logger.exception("Falha ao consultar o Gemini no chatbot.")
+                return JsonResponse(
+                    {
+                        "erro": (
+                            "O assistente de IA está temporariamente indisponível. "
+                            "Tente novamente mais tarde."
+                        )
+                    },
+                    status=503,
+                )
+        else:
+            resposta = _resposta_chatbot(mensagem)
+
+        return JsonResponse({"resposta": resposta, "ia_ativa": ia_ativa})
+
+    return render(
+        request,
+        "cadastro/chatbot.html",
+        {"ia_ativa": bool(settings.GEMINI_API_KEY)},
+    )
 
 
 def privacidade(request):

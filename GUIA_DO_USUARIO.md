@@ -43,6 +43,10 @@ O mapa inclui atrativos citados no material de geoturismo. Os cartões e os pop-
 
 Ao filtrar por **Zona Urbana** ou **Comunidade Rural**, o mapa enquadra os pontos dessa zona. Se ainda não houver empreendimentos aprovados nela, uma mensagem informa que não há pontos cadastrados para exibir.
 
+### Assistente de Turismo
+
+O assistente responde dúvidas gerais sobre o aplicativo e o turismo de Picuí. Quando a IA Gemini estiver configurada, o texto da pergunta será enviado ao Google para gerar a resposta. Não informe CPF, senhas ou outros dados pessoais. O assistente não consulta status individuais de cadastro nem dados do painel do gerente; confirme informações importantes com a equipe de Turismo.
+
 ## 3. Para empreendedores: cadastrar um estabelecimento
 
 1. Abra **Cadastro de empreendimento**.

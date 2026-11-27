@@ -72,6 +72,16 @@
                             Tire suas dúvidas sobre o aplicativo Turismo de Picuí.
                         </p>
 
+                        {% if ia_ativa %}
+                        <p id="chatbot-disclosure" class="mt-3 rounded-xl bg-white/15 px-3 py-2 text-xs leading-relaxed text-white" role="status">
+                            IA Gemini configurada. Ao enviar, sua pergunta será processada pelo Google. Não informe CPF, senhas ou outros dados pessoais. As respostas podem conter erros.
+                        </p>
+                        {% else %}
+                        <p id="chatbot-disclosure" class="mt-3 rounded-xl bg-white/15 px-3 py-2 text-xs leading-relaxed text-white" role="status">
+                            Modo de respostas básicas ativo. A IA Gemini será habilitada quando a chave for configurada com segurança no servidor.
+                        </p>
+                        {% endif %}
+
                     </div>
 
                 </div>
@@ -106,9 +116,9 @@
                             </p>
 
                             <p class="text-sm sm:text-base leading-relaxed mt-2">
-                                Posso explicar como fazer um cadastro, consultar o
-                                status, utilizar o guia turístico ou conhecer melhor
-                                Picuí.
+                                Posso explicar como fazer um cadastro, acompanhar
+                                seu próprio cadastro, utilizar o guia turístico ou
+                                conhecer melhor Picuí.
                             </p>
 
                             <p class="text-sm sm:text-base font-semibold mt-2">
@@ -129,7 +139,7 @@
 
                     <div class="flex flex-col sm:flex-row gap-3">
 
-                        <input id="mensagem" type="text" autocomplete="off" placeholder="Digite sua dúvida..." class="flex-1 border border-slate-300 rounded-xl
+                        <input id="mensagem" type="text" maxlength="1200" aria-describedby="chatbot-disclosure" autocomplete="off" placeholder="Digite sua dúvida..." class="flex-1 border border-slate-300 rounded-xl
                                    px-4 py-3
                                    focus:outline-none
                                    focus:ring-2 focus:ring-green-500
@@ -193,8 +203,8 @@
                                    hover:text-green-800
                                    border border-slate-200
                                    px-3 py-2 rounded-full
-                                   text-sm transition" data-text="Qual é o status do meu cadastro?">
-                            📋 Status do cadastro
+                                   text-sm transition" data-text="Como acompanho meu cadastro?">
+                            📋 Acompanhar cadastro
                         </button>
 
                         <button class="prompt-btn bg-slate-100 hover:bg-green-100
@@ -375,18 +385,20 @@
 
             })
 
-                .then(response => {
-
+                .then(response => response.json().then(data => {
                     if (!response.ok) {
-                        throw new Error('Erro HTTP ' + response.status);
+                        hideTyping();
+                        appendMessage(
+                            'bot',
+                            data.erro || 'Desculpe, não consegui processar sua pergunta.'
+                        );
+                        return null;
                     }
-
-                    return response.json();
-
-                })
+                    return data;
+                }))
 
                 .then(data => {
-
+                    if (!data) return;
                     hideTyping();
 
                     appendMessage(
@@ -405,7 +417,7 @@
 
                     appendMessage(
                         'bot',
-                        'Desculpe, tive um problema ao processar sua pergunta. Tente novamente.'
+                        'Desculpe, tive um problema de conexão ao processar sua pergunta. Tente novamente.'
                     );
 
                 })
