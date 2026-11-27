@@ -101,7 +101,12 @@
                     Planilha (CSV)
                 </a>
                 <a href="{% url 'admin:index' %}" class="bg-white text-green-800 text-sm font-semibold px-4 py-2 rounded-xl hover:bg-green-50 transition btn-hover shadow">Admin</a>
-                <a href="{% url 'home' %}" class="border border-white/40 text-white text-sm px-3.5 py-2 rounded-xl hover:bg-white/10 transition">Página inicial</a>
+                <a href="{% url 'home' %}" class="border border-white/50 bg-green-800/30 text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-green-800/60 transition inline-flex items-center gap-2" title="Voltar para a tela inicial">
+                    <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10.5 12 3l9 7.5M5.25 9v11.25h5.25v-6h3v6h5.25V9"></path>
+                    </svg>
+                    Voltar à tela inicial
+                </a>
             </div>
         </div>
     </header>

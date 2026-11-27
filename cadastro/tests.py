@@ -247,6 +247,9 @@ class CadastroPublicoTests(TestCase):
         self.assertContains(resposta, "map-empty-state")
         self.assertContains(resposta, "Ainda não há empreendimentos aprovados para exibir na")
         self.assertContains(resposta, "e975954570.html#page/74")
+        self.assertContains(resposta, "Ver fotos e detalhes no guia digital")
+        self.assertContains(resposta, "Voltar ao mapa completo")
+        self.assertContains(resposta, "guiaUrl: 'https://heyzine.com/flip-book/e975954570.html#page/73'")
         self.assertContains(resposta, 'id="count-geo">3</span> com coordenadas')
 
     def test_cadastro_salva_multiplas_fotos(self):
@@ -522,6 +525,8 @@ class CadastroPublicoTests(TestCase):
         self.assertContains(resposta, "Aprovados")
         self.assertContains(resposta, "Pendentes")
         self.assertContains(resposta, "Reprovados")
+        self.assertContains(resposta, "Voltar à tela inicial")
+        self.assertContains(resposta, f'href="{reverse("home")}"')
 
     def test_acoes_rapidas_exigem_post_e_atualizam_status(self):
         gerente = User.objects.create_user("gerente", "gerente@example.com", "123456")
