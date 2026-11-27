@@ -31,7 +31,8 @@ O gerente precisa acompanhar o processo de forma simples e objetiva. O sistema f
 ### CADASTUR e geoturismo
 
 - O formulário aceita as respostas **Sim**, **Não** e **Não sei / Não se aplica** para CADASTUR. O sistema não determina automaticamente quais atividades precisam de cadastro; dúvidas de enquadramento devem ser confirmadas com a equipe de Turismo.
-- O mapa mostra os três geossítios que já têm coordenadas cadastradas. **Cachoeira das Cabras** e **Reserva Ecológica Olho d'Água das Onças** aparecem como atrativos com localização a confirmar, sem pino. A equipe local deve conferir as coordenadas existentes e informar as que faltam antes de orientar visitantes.
+- O guia digital apresenta seis atrativos de geoturismo. O mapa mostra pinos para os três que já têm coordenadas cadastradas; **Cachoeira do Pedro**, **Cacimba das Cabras** e **Reserva Ecológica Olho d'Água das Onças** aparecem sem pino até a equipe confirmar as localizações. A equipe local deve conferir também as coordenadas existentes antes de orientar visitantes.
+- Os filtros urbanos e rurais enquadram automaticamente os marcadores disponíveis; quando não há empreendimentos aprovados em uma zona, o mapa informa que não existem pontos para exibir. O cartão da Serra do Pedro leva à página correspondente do guia turístico digital.
 
 ### Fluxo do empreendedor
 

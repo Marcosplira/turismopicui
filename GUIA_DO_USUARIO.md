@@ -39,7 +39,9 @@ O Guia público apresenta somente empreendimentos aprovados pela equipe. Um cada
 
 O mapa usa tiles ArcGIS/Esri e não precisa de uma chave do Google. O mapa base depende de um serviço externo e pode não carregar em redes que bloqueiem esse serviço. As coordenadas de pontos não confirmadas devem ser verificadas pela equipe antes de orientar uma visita.
 
-O mapa inclui atrativos citados no material de geoturismo. **Cachoeira das Cabras** e **Reserva Ecológica Olho d'Água das Onças** aparecem como localização a confirmar, sem pino, até a equipe informar as coordenadas corretas. As coordenadas que já aparecem no mapa também devem ser confirmadas antes de orientar visitantes.
+O mapa inclui atrativos citados no material de geoturismo. **Cachoeira do Pedro**, **Cacimba das Cabras** e **Reserva Ecológica Olho d'Água das Onças** aparecem como localização a confirmar, sem pino, até a equipe informar as coordenadas corretas. As coordenadas que já aparecem no mapa também devem ser confirmadas antes de orientar visitantes. Os cartões têm links para as páginas relevantes do guia digital, onde estão as fotos e mais detalhes.
+
+Ao filtrar por **Zona Urbana** ou **Comunidade Rural**, o mapa enquadra os pontos dessa zona. Se ainda não houver empreendimentos aprovados nela, uma mensagem informa que não há pontos cadastrados para exibir.
 
 ## 3. Para empreendedores: cadastrar um estabelecimento
 

@@ -238,10 +238,15 @@ class CadastroPublicoTests(TestCase):
         resposta = self.client.get(reverse("mapa_turistico"))
 
         self.assertEqual(resposta.status_code, 200)
-        self.assertContains(resposta, "Sítio Arqueológico Cachoeira das Cabras")
+        self.assertContains(resposta, "Sítio Arqueológico Cachoeira do Pedro")
+        self.assertContains(resposta, "Sítio Arqueológico Cacimba das Cabras")
         self.assertContains(resposta, "Reserva Ecológica Olho d'Água das Onças")
         self.assertContains(resposta, "Localização a confirmar")
         self.assertContains(resposta, "Number.isFinite(geo.lat)")
+        self.assertContains(resposta, "map.fitBounds(boundsVisiveis.pad(0.15)")
+        self.assertContains(resposta, "map-empty-state")
+        self.assertContains(resposta, "Ainda não há empreendimentos aprovados para exibir na")
+        self.assertContains(resposta, "e975954570.html#page/74")
         self.assertContains(resposta, 'id="count-geo">3</span> com coordenadas')
 
     def test_cadastro_salva_multiplas_fotos(self):
