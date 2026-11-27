@@ -129,6 +129,8 @@ class CadastroPublicoTests(TestCase):
 
         self.assertContains(resposta, "Acesso da equipe")
         self.assertContains(resposta, reverse("dashboard_gerente"))
+        self.assertContains(resposta, "Assistente IA")
+        self.assertContains(resposta, reverse("chatbot_assistente"))
 
         gerente = User.objects.create_user("gerente", password="senha-forte")
         gerente.is_staff = True
