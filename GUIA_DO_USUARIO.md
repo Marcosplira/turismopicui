@@ -34,12 +34,12 @@ O Guia público apresenta somente empreendimentos aprovados pela equipe. Um cada
 2. Use os filtros **Todos**, **Zona Urbana**, **Comunidade Rural** ou **Geossítios & Ecoturismo**.
 3. Para exibir apenas os geossítios, clique em **Destacar Geossítios no Mapa**.
 4. Para retornar, clique em **Mostrar todos os pontos** ou em **Todos**.
-5. Nos cartões, clique em **Ver no mapa** ou **Ver ponto** para focar e abrir o ponto.
+5. Nos cartões, clique em **Ver no mapa** para ir até o mapa. Pontos com coordenadas são centralizados e abrem o marcador.
 6. Para desfazer o foco, clique novamente no botão do ponto, agora identificado como **Voltar ao mapa completo**, ou use **Mostrar todos os pontos**.
 
 O mapa usa tiles ArcGIS/Esri e não precisa de uma chave do Google. O mapa base depende de um serviço externo e pode não carregar em redes que bloqueiem esse serviço. As coordenadas de pontos não confirmadas devem ser verificadas pela equipe antes de orientar uma visita.
 
-O mapa inclui atrativos citados no material de geoturismo. Os cartões e os pop-ups dos geossítios com pino têm o link **Ver fotos e detalhes no guia digital**, que abre a página correspondente da revista. **Cachoeira do Pedro**, **Cacimba das Cabras** e **Reserva Ecológica Olho d'Água das Onças** aparecem como localização a confirmar, sem pino, até a equipe informar as coordenadas corretas. As coordenadas que já aparecem no mapa também devem ser confirmadas antes de orientar visitantes.
+O mapa inclui atrativos citados no material de geoturismo. Os cartões e os pop-ups dos geossítios com pino têm o link **Ver fotos e detalhes no guia digital**, que abre a página correspondente da revista. **Cachoeira do Pedro**, **Cacimba das Cabras** e **Reserva Ecológica Olho d'Água das Onças** aparecem como localização a confirmar, sem pino, até a equipe informar as coordenadas corretas. O botão **Ver no mapa** leva ao mapa e informa que o pino aguarda coordenadas; não indica uma posição aproximada. As coordenadas que já aparecem no mapa também devem ser confirmadas antes de orientar visitantes.
 
 Ao filtrar por **Zona Urbana** ou **Comunidade Rural**, o mapa enquadra os pontos dessa zona. Se ainda não houver empreendimentos aprovados nela, uma mensagem informa que não há pontos cadastrados para exibir.
 

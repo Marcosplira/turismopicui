@@ -88,6 +88,9 @@
                     </div>
                 </div>
                 <div id="map-status" role="status" class="hidden absolute top-6 left-6 right-6 bg-white/95 rounded-xl p-4 shadow-lg border border-amber-200 z-[1000] text-sm text-slate-700"></div>
+                <div id="map-focus-notice" role="status" aria-live="polite" class="hidden pointer-events-none absolute bottom-6 left-6 right-20 z-[1000] max-w-lg rounded-xl border border-amber-200 bg-white/95 p-4 text-sm text-slate-700 shadow-lg">
+                    <p id="map-focus-message"></p>
+                </div>
 
                 <!-- LEGENDA FLUTUANTE SOBRE O MAPA -->
                 <div class="absolute bottom-6 right-6 bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-lg border border-slate-200 z-[1000] text-xs">
@@ -139,7 +142,7 @@
                         </div>
                         <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
                             <span class="text-[10px] text-amber-700 font-mono font-bold">6°32'32.72" S, 36°23'47.33" O</span>
-                            <button data-map-point="Serra do Pedro" onclick="focarNoPontoPorNome('Serra do Pedro')" class="text-[10px] font-bold text-green-700 hover:underline">Ver ponto →</button>
+                            <button type="button" data-map-point="Serra do Pedro" onclick="focarNoPontoPorNome('Serra do Pedro')" class="text-[10px] font-bold text-green-700 hover:underline">Ver no mapa →</button>
                         </div>
                     </div>
 
@@ -153,7 +156,7 @@
                         </div>
                         <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
                             <span class="text-[10px] text-amber-700 font-mono font-bold">6°21'42.11" S, 36°18'40.34" O</span>
-                            <button data-map-point="Saco do Inferninho" onclick="focarNoPontoPorNome('Saco do Inferninho')" class="text-[10px] font-bold text-green-700 hover:underline">Ver ponto →</button>
+                            <button type="button" data-map-point="Saco do Inferninho" onclick="focarNoPontoPorNome('Saco do Inferninho')" class="text-[10px] font-bold text-green-700 hover:underline">Ver no mapa →</button>
                         </div>
                     </div>
 
@@ -167,26 +170,35 @@
                         </div>
                         <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
                             <span class="text-[10px] text-amber-700 font-mono font-bold">6°30'30" S, 36°30'30" O</span>
-                            <button data-map-point="Mirante do Cardeiro" onclick="focarNoPontoPorNome('Mirante do Cardeiro')" class="text-[10px] font-bold text-green-700 hover:underline">Ver ponto →</button>
+                            <button type="button" data-map-point="Mirante do Cardeiro" onclick="focarNoPontoPorNome('Mirante do Cardeiro')" class="text-[10px] font-bold text-green-700 hover:underline">Ver no mapa →</button>
                         </div>
                     </div>
                     <div class="bg-white/95 p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
                         <span class="font-bold text-slate-800 text-sm flex items-center gap-1.5 mb-1.5">🪨 Sítio Arqueológico Cachoeira do Pedro</span>
                         <p class="text-slate-600 leading-relaxed">A cerca de 5 km do município, o sítio abriga gravuras rupestres que retratam a vida e os costumes de povos antigos. A localização exata precisa ser confirmada antes de adicionar um pino.</p>
                         <a href="https://heyzine.com/flip-book/e975954570.html#page/74" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-bold text-green-700 hover:underline">Ver fotos e detalhes no guia digital →</a>
-                        <span class="inline-block mt-3 text-amber-800 font-semibold">Localização a confirmar</span>
+                        <div class="mt-3 flex items-center justify-between gap-2">
+                            <span class="text-amber-800 font-semibold">Localização a confirmar</span>
+                            <button type="button" data-map-point="Sítio Arqueológico Cachoeira do Pedro" onclick="focarNoPontoPorNome('Sítio Arqueológico Cachoeira do Pedro')" class="text-xs font-bold text-green-700 hover:underline whitespace-nowrap">Ver no mapa →</button>
+                        </div>
                     </div>
                     <div class="bg-white/95 p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
                         <span class="font-bold text-slate-800 text-sm flex items-center gap-1.5 mb-1.5">🏞️ Sítio Arqueológico Cacimba das Cabras</span>
                         <p class="text-slate-600 leading-relaxed">O guia turístico apresenta o sítio como patrimônio histórico, com pinturas rupestres e vestígios de ocupações pré-históricas. A localização exata ainda precisa ser confirmada antes de adicionar um pino.</p>
                         <a href="https://heyzine.com/flip-book/e975954570.html#page/74" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-bold text-green-700 hover:underline">Ver fotos e detalhes no guia digital →</a>
-                        <span class="inline-block mt-3 text-amber-800 font-semibold">Localização a confirmar</span>
+                        <div class="mt-3 flex items-center justify-between gap-2">
+                            <span class="text-amber-800 font-semibold">Localização a confirmar</span>
+                            <button type="button" data-map-point="Sítio Arqueológico Cacimba das Cabras" onclick="focarNoPontoPorNome('Sítio Arqueológico Cacimba das Cabras')" class="text-xs font-bold text-green-700 hover:underline whitespace-nowrap">Ver no mapa →</button>
+                        </div>
                     </div>
                     <div class="bg-white/95 p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
                         <span class="font-bold text-slate-800 text-sm flex items-center gap-1.5 mb-1.5">💧 Reserva Ecológica Olho d'Água das Onças</span>
                         <p class="text-slate-600 leading-relaxed">O guia descreve uma área rural com nascentes que formam olhos d'água perenes. A localização exata ainda precisa ser confirmada antes de adicionar um pino.</p>
                         <a href="https://heyzine.com/flip-book/e975954570.html#page/73" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-bold text-green-700 hover:underline">Ver fotos e detalhes no guia digital →</a>
-                        <span class="inline-block mt-3 text-amber-800 font-semibold">Localização a confirmar</span>
+                        <div class="mt-3 flex items-center justify-between gap-2">
+                            <span class="text-amber-800 font-semibold">Localização a confirmar</span>
+                            <button type="button" data-map-point="Reserva Ecológica Olho d'Água das Onças" onclick="focarNoPontoPorNome('Reserva Ecológica Olho d\'Água das Onças')" class="text-xs font-bold text-green-700 hover:underline whitespace-nowrap">Ver no mapa →</button>
+                        </div>
                     </div>
                     <p class="text-xs text-slate-500 mt-1 sm:col-span-2 md:col-span-3">O mapa mostra pinos para os três pontos que já têm coordenadas cadastradas. Confirme a precisão dessas posições com a equipe local antes de orientar visitantes. Os atrativos acima serão posicionados após confirmação das coordenadas.</p>
                 </div>
@@ -301,6 +313,8 @@
             const mapStatus = document.getElementById('map-status');
             const mapEmptyState = document.getElementById('map-empty-state');
             const mapEmptyMessage = document.getElementById('map-empty-message');
+            const mapFocusNotice = document.getElementById('map-focus-notice');
+            const mapFocusMessage = document.getElementById('map-focus-message');
             if (!window.L) {
                 mapStatus.textContent = 'Não foi possível carregar a biblioteca do mapa. Verifique sua conexão e atualize a página.';
                 mapStatus.classList.remove('hidden');
@@ -434,13 +448,22 @@
                     ? 'Mostrar todos os pontos'
                     : '🌋 Destacar Geossítios no Mapa';
 
+                const itemEmFoco = pontoEmFoco
+                    ? [...empreendimentos, ...geossitios].find(item => item.nome === pontoEmFoco)
+                    : null;
+                const focoSemCoordenadas = itemEmFoco
+                    && (!Number.isFinite(itemEmFoco.lat) || !Number.isFinite(itemEmFoco.lng));
+                mapFocusNotice.classList.toggle('hidden', !focoSemCoordenadas);
+                if (focoSemCoordenadas) {
+                    mapFocusMessage.textContent =
+                        `${itemEmFoco.nome}: localização a confirmar. Não há pino para este atrativo até a equipe validar as coordenadas.`;
+                }
+
                 document.querySelectorAll('[data-map-point]').forEach(button => {
                     const emFoco = button.dataset.mapPoint === pontoEmFoco;
                     button.textContent = emFoco
                         ? 'Voltar ao mapa completo'
-                        : button.dataset.mapPoint
-                            ? (button.closest('#cards-container') ? 'Ver no mapa →' : 'Ver ponto →')
-                            : 'Ver no mapa →';
+                        : 'Ver no mapa →';
                 });
             }
 
@@ -569,6 +592,7 @@
                     const description = document.createElement('p');
                     description.className = 'text-xs text-slate-500 line-clamp-2';
                     description.textContent = item.descricao || '';
+                    card.append(heading, title, description);
 
                     if (isGeo && item.guiaUrl) {
                         const guideLink = document.createElement('a');
@@ -591,7 +615,7 @@
                         : `📍 ${item.bairro || 'Picuí-PB'}`;
                     footer.appendChild(location);
 
-                    if (!isGeo || (Number.isFinite(item.lat) && Number.isFinite(item.lng))) {
+                    if (!isGeo || hasCoordinates || item.guiaUrl) {
                         const focusButton = document.createElement('button');
                         focusButton.type = 'button';
                         focusButton.dataset.mapPoint = item.nome;
@@ -600,7 +624,7 @@
                         focusButton.addEventListener('click', () => focarNoPontoPorNome(item.nome));
                         footer.appendChild(focusButton);
                     }
-                    card.append(heading, title, description, footer);
+                    card.appendChild(footer);
                     return card;
                 });
                 container.replaceChildren(...cards);
@@ -609,26 +633,57 @@
             // Focar no ponto pelo nome
             window.focarNoPontoPorNome = function(nome) {
                 const item = [...empreendimentos, ...geossitios].find(e => e.nome === nome);
-                if (item && Number.isFinite(item.lat) && Number.isFinite(item.lng)) {
-                    if (pontoEmFoco === nome) {
-                        window.filterByZona('all');
-                        return;
-                    }
-
-                    pontoEmFoco = nome;
-                    const { lat, lng } = item;
-                    map.setView([lat, lng], 16);
-                    
-                    // Encontrar e abrir o marker correspondente
-                    const markerObj = markers.find(m => m.data.nome === nome);
-                    if (markerObj) {
-                        markerObj.marker.addTo(map);
-                        markerObj.marker.openPopup();
-                    }
-                    document.getElementById('label-exibindo').textContent =
-                        `Ponto em destaque: ${nome}`;
-                    atualizarControlesDoMapa();
+                if (!item) return;
+                if (pontoEmFoco === nome) {
+                    window.filterByZona('all');
+                    return;
                 }
+
+                const hasCoordinates = Number.isFinite(item.lat) && Number.isFinite(item.lng);
+                if (!hasCoordinates) {
+                    if (zonaAtiva !== 'geo') {
+                        window.filterByZona('geo');
+                    } else {
+                        const geossitioMarkers = markers
+                            .filter(marker => marker.tipo === 'geo')
+                            .map(marker => marker.marker);
+                        if (geossitioMarkers.length > 1) {
+                            map.fitBounds(L.featureGroup(geossitioMarkers).getBounds().pad(0.15), {
+                                maxZoom: 13
+                            });
+                        }
+                    }
+                    map.closePopup();
+                    pontoEmFoco = nome;
+                    document.getElementById('label-exibindo').textContent =
+                        `Localização a confirmar: ${nome}`;
+                    atualizarControlesDoMapa();
+                    document.getElementById('map').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                    return;
+                }
+
+                if (zonaAtiva !== 'all') {
+                    window.filterByZona('all');
+                }
+                pontoEmFoco = nome;
+                const { lat, lng } = item;
+                map.setView([lat, lng], 16);
+
+                const markerObj = markers.find(m => m.data.nome === nome);
+                if (markerObj) {
+                    markerObj.marker.addTo(map);
+                    markerObj.marker.openPopup();
+                }
+                document.getElementById('label-exibindo').textContent =
+                    `Ponto em destaque: ${nome}`;
+                atualizarControlesDoMapa();
+                document.getElementById('map').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
             };
 
             // Atualizar contadores iniciais
